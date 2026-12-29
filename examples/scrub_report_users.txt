@@ -1,0 +1,50 @@
+csv-pii-scrub 0.1.0 — scrub report
+
+Input        : examples/sample_users.csv (csv, 8 records, 64 values)
+Output       : examples/scrubbed_users.csv
+Mode         : mask
+Salt         : n/a
+Findings     : 31 replaced
+
+Findings by rule
+  RULE     SEVERITY  FINDINGS
+  email    medium           7
+  phone    medium           7
+  kr_rrn   high             5
+  card     high             4
+  ipv4     low              6
+  api_key  high             2
+
+Findings (previews are masked — raw values are never printed)
+  LINE  LOCATION     RULE     PREVIEW
+     2  email        email    m***@e***.com
+     2  phone        phone    ***-****-5678
+     2  resident_id  kr_rrn   ******-*******
+     2  card         card     ****-****-****-0366
+     2  last_ip      ipv4     203.0.***.***
+     3  email        email    j***@e***.org
+     3  phone        phone    +** **-****-5432
+     3  resident_id  kr_rrn   ******-*******
+     3  card         card     **** **** **** 1111
+     3  last_ip      ipv4     198.51.***.***
+     4  email        email    h***@m***.e***.c***.kr
+     4  phone        phone    **-***-0199
+     4  resident_id  kr_rrn   ******-*******
+     4  card         card     ****-******-*0005
+     4  last_ip      ipv4     10.20.***.***
+     6  email        email    j***@e***.net
+     6  phone        phone    ***-***-4567
+     6  last_ip      ipv4     192.0.***.***
+     6  notes        phone    ***-****-5678
+     6  notes        email    j***@e***.net
+     7  email        email    k***@e***.com
+     7  phone        phone    *** **** 3333
+     7  resident_id  kr_rrn   ******-*******
+     7  last_ip      ipv4     203.0.***.***
+     7  notes        api_key  sk-***abcd
+     7  notes        api_key  AKI***MPLE
+     9  email        email    d***@e***.com
+     9  phone        phone    ***-****-6666
+     9  resident_id  kr_rrn   ******-*******
+     9  card         card     ************4444
+     9  last_ip      ipv4     192.0.***.***

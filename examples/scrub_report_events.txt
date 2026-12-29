@@ -1,0 +1,39 @@
+csv-pii-scrub 0.1.0 — scrub report
+
+Input        : examples/sample_events.jsonl (jsonl, 6 records, 38 values)
+Output       : examples/scrubbed_events.jsonl
+Mode         : hash
+Salt         : provided (not shown)
+Findings     : 20 replaced
+
+Findings by rule
+  RULE     SEVERITY  FINDINGS
+  email    medium           4
+  phone    medium           4
+  kr_rrn   high             1
+  card     high             1
+  ipv4     low              4
+  api_key  high             6
+
+Findings (previews are masked — raw values are never printed)
+  LINE  LOCATION                  RULE     PREVIEW
+     1  user.email                email    m***@e***.com
+     1  user.phone                phone    ***-****-5678
+     1  ip                        ipv4     203.0.***.***
+     2  user.email                email    j***@e***.org
+     2  meta.api_key              api_key  sk-***abcd
+     2  note                      phone    **-***-0199
+     2  ip                        ipv4     198.51.***.***
+     3  user.email                email    h***@m***.e***.c***.kr
+     3  user.profile.resident_id  kr_rrn   ******-*******
+     3  user.profile.card         card     ****-****-****-0366
+     3  user.profile.phones[0]    phone    ***-****-5432
+     3  user.profile.phones[1]    phone    ***-***-4567
+     3  ip                        ipv4     10.20.***.***
+     4  actor.ip                  ipv4     192.0.***.***
+     4  details[0].text           api_key  AKI***MPLE
+     4  details[0].text           api_key  ghp***wxyz
+     4  details[0].text           api_key  xox***UvWx
+     5  user.email                email    c***@e***.com
+     5  meta.google_api_key       api_key  AIz***stuv
+     5  meta.billing_key          api_key  sk_***7890

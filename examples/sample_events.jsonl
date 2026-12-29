@@ -1,0 +1,6 @@
+{"event": "login", "user": {"id": 1, "email": "minsu.kim@example.com", "phone": "010-1234-5678"}, "ip": "203.0.113.42", "at": "2026-12-30T08:15:00Z"}
+{"event": "api_call", "user": {"id": 2, "email": "jiyoon@example.org"}, "meta": {"api_key": "sk-proj-AbCdEf1234567890XyZabcd", "source": "batch-import"}, "note": "contact 02-555-0199 for support", "ip": "198.51.100.7", "at": "2026-12-30T08:20:00Z"}
+{"event": "update", "user": {"id": 3, "email": "h.park@mail.example.co.kr", "profile": {"resident_id": "850512-2345678", "card": "4532-0151-1283-0366", "phones": ["010-9876-5432", "031-123-4567"]}}, "ip": "10.20.30.40", "at": "2026-12-30T08:30:00Z"}
+{"event": "audit", "actor": {"id": 4, "email": null, "ip": "192.0.2.15"}, "details": [{"field": "notes", "text": "rotate AKIAIOSFODNN7EXAMPLE, ghp_1234567890abcdefghijklmnopqrstuvwxyz and xoxb\u002d123456789012-123456789012-AbCdEfGhIjKlMnOpQrStUvWx"}, {"field": "score", "value": 42}], "at": "2026-12-30T08:40:00Z"}
+{"event": "job", "user": {"id": 5, "email": "clean@example.com"}, "meta": {"google_api_key": "AIzaSyA1234567890abcdefghijklmnopqrstuv", "billing_key": "sk_live_51AbCdEfGh1234567890"}, "tags": ["prod", "clean"], "at": "2026-12-30T08:50:00Z"}
+{"event": "healthcheck", "status": "ok", "latency_ms": 12, "id": "ORD-20261230-0001", "note": "no sensitive values", "at": "2026-12-30T09:00:00Z"}

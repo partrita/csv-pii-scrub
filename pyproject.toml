@@ -1,0 +1,70 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "csv-pii-scrub"
+version = "0.1.0"
+description = "Detect and scrub PII in CSV / TSV / JSONL files offline — emails, Korean phone numbers, RRN, card numbers (Luhn), IPv4 and API keys — with deterministic hash or masking. Zero-dependency Python CLI."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Kim Taeyun" }]
+keywords = [
+    "pii",
+    "csv",
+    "jsonl",
+    "anonymize",
+    "scrub",
+    "mask",
+    "privacy",
+    "korean-pii",
+    "luhn",
+    "cli",
+    "zero-dependency",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: Software Development :: Pre-processors",
+    "Topic :: Utilities",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.5",
+]
+
+[project.scripts]
+csv-pii-scrub = "csv_pii_scrub.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/partrita/csv-pii-scrub"
+Repository = "https://github.com/partrita/csv-pii-scrub"
+Issues = "https://github.com/partrita/csv-pii-scrub/issues"
+Changelog = "https://github.com/partrita/csv-pii-scrub/releases"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/csv_pii_scrub"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 114
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]

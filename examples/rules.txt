@@ -1,0 +1,32 @@
+csv-pii-scrub 0.1.0 — built-in rules
+
+[email] severity: medium — Email address
+  Detects : Email addresses (local@domain.tld), including "+tag" locals and subdomains.
+  Masked  : j***@e***.com
+
+[phone] severity: medium — Korean phone number
+  Detects : Korean phone numbers: mobile 010/011/016-019 and landline/area codes 02, 031-064, 070, with '-', '.', space or no separator, plus +82 international forms.
+  Masked  : ***-****-5678
+
+[kr_rrn] severity: high — Korean resident registration number
+  Detects : Korean RRN: YYMMDD + hyphen/space + 7 digits. The date must be a real calendar date (month 01-12, day valid for that month) and the first of the 7 digits must be 1-8.
+  Masked  : ******-*******
+
+[card] severity: high — Payment card number
+  Detects : Payment card numbers: 13-19 digits, written contiguous or grouped 4-4-4-4 / 4-6-5, first digit 2-9, not all identical digits, Luhn checksum valid.
+  Masked  : ****-****-****-0366
+
+[ipv4] severity: low — IPv4 address
+  Detects : IPv4 addresses (four octets, 0-255 each).
+  Masked  : 203.0.***.***
+
+[api_key] severity: high — API key / secret
+  Detects : API keys and secrets: AWS access key id, GitHub token, OpenAI/Anthropic sk- key, Slack token, Google API key, Stripe key, or a 16+ character value assigned to api_key/secret/token/password.
+  Masked  : AKI***MPLE
+
+Modes
+  mask   - rule-specific mask (see 'Masked' above)
+  hash   - "<rule>_<16 hex>": first 16 hex chars of HMAC-SHA256(key=--salt, msg=raw value)
+  redact - "[REDACTED:<rule>]"
+
+Reports never include raw matched values — only masked previews like the ones above.

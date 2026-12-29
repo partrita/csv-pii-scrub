@@ -1,0 +1,444 @@
+{
+  "tool": "csv-pii-scrub",
+  "version": "0.1.0",
+  "files": [
+    {
+      "path": "examples/sample_users.csv",
+      "kind": "csv",
+      "records": 8,
+      "values_scanned": 64,
+      "findings": 31
+    },
+    {
+      "path": "examples/sample_events.jsonl",
+      "kind": "jsonl",
+      "records": 6,
+      "values_scanned": 38,
+      "findings": 20
+    }
+  ],
+  "totals": {
+    "files": 2,
+    "records": 14,
+    "values_scanned": 102,
+    "findings": 51
+  },
+  "by_rule": {
+    "email": 11,
+    "phone": 11,
+    "kr_rrn": 6,
+    "card": 5,
+    "ipv4": 10,
+    "api_key": 8
+  },
+  "findings": [
+    {
+      "file": "examples/sample_users.csv",
+      "line": 2,
+      "location": "email",
+      "rule": "email",
+      "severity": "medium",
+      "preview": "m***@e***.com"
+    },
+    {
+      "file": "examples/sample_users.csv",
+      "line": 2,
+      "location": "phone",
+      "rule": "phone",
+      "severity": "medium",
+      "preview": "***-****-5678"
+    },
+    {
+      "file": "examples/sample_users.csv",
+      "line": 2,
+      "location": "resident_id",
+      "rule": "kr_rrn",
+      "severity": "high",
+      "preview": "******-*******"
+    },
+    {
+      "file": "examples/sample_users.csv",
+      "line": 2,
+      "location": "card",
+      "rule": "card",
+      "severity": "high",
+      "preview": "****-****-****-0366"
+    },
+    {
+      "file": "examples/sample_users.csv",
+      "line": 2,
+      "location": "last_ip",
+      "rule": "ipv4",
+      "severity": "low",
+      "preview": "203.0.***.***"
+    },
+    {
+      "file": "examples/sample_users.csv",
+      "line": 3,
+      "location": "email",
+      "rule": "email",
+      "severity": "medium",
+      "preview": "j***@e***.org"
+    },
+    {
+      "file": "examples/sample_users.csv",
+      "line": 3,
+      "location": "phone",
+      "rule": "phone",
+      "severity": "medium",
+      "preview": "+** **-****-5432"
+    },
+    {
+      "file": "examples/sample_users.csv",
+      "line": 3,
+      "location": "resident_id",
+      "rule": "kr_rrn",
+      "severity": "high",
+      "preview": "******-*******"
+    },
+    {
+      "file": "examples/sample_users.csv",
+      "line": 3,
+      "location": "card",
+      "rule": "card",
+      "severity": "high",
+      "preview": "**** **** **** 1111"
+    },
+    {
+      "file": "examples/sample_users.csv",
+      "line": 3,
+      "location": "last_ip",
+      "rule": "ipv4",
+      "severity": "low",
+      "preview": "198.51.***.***"
+    },
+    {
+      "file": "examples/sample_users.csv",
+      "line": 4,
+      "location": "email",
+      "rule": "email",
+      "severity": "medium",
+      "preview": "h***@m***.e***.c***.kr"
+    },
+    {
+      "file": "examples/sample_users.csv",
+      "line": 4,
+      "location": "phone",
+      "rule": "phone",
+      "severity": "medium",
+      "preview": "**-***-0199"
+    },
+    {
+      "file": "examples/sample_users.csv",
+      "line": 4,
+      "location": "resident_id",
+      "rule": "kr_rrn",
+      "severity": "high",
+      "preview": "******-*******"
+    },
+    {
+      "file": "examples/sample_users.csv",
+      "line": 4,
+      "location": "card",
+      "rule": "card",
+      "severity": "high",
+      "preview": "****-******-*0005"
+    },
+    {
+      "file": "examples/sample_users.csv",
+      "line": 4,
+      "location": "last_ip",
+      "rule": "ipv4",
+      "severity": "low",
+      "preview": "10.20.***.***"
+    },
+    {
+      "file": "examples/sample_users.csv",
+      "line": 6,
+      "location": "email",
+      "rule": "email",
+      "severity": "medium",
+      "preview": "j***@e***.net"
+    },
+    {
+      "file": "examples/sample_users.csv",
+      "line": 6,
+      "location": "phone",
+      "rule": "phone",
+      "severity": "medium",
+      "preview": "***-***-4567"
+    },
+    {
+      "file": "examples/sample_users.csv",
+      "line": 6,
+      "location": "last_ip",
+      "rule": "ipv4",
+      "severity": "low",
+      "preview": "192.0.***.***"
+    },
+    {
+      "file": "examples/sample_users.csv",
+      "line": 6,
+      "location": "notes",
+      "rule": "phone",
+      "severity": "medium",
+      "preview": "***-****-5678"
+    },
+    {
+      "file": "examples/sample_users.csv",
+      "line": 6,
+      "location": "notes",
+      "rule": "email",
+      "severity": "medium",
+      "preview": "j***@e***.net"
+    },
+    {
+      "file": "examples/sample_users.csv",
+      "line": 7,
+      "location": "email",
+      "rule": "email",
+      "severity": "medium",
+      "preview": "k***@e***.com"
+    },
+    {
+      "file": "examples/sample_users.csv",
+      "line": 7,
+      "location": "phone",
+      "rule": "phone",
+      "severity": "medium",
+      "preview": "*** **** 3333"
+    },
+    {
+      "file": "examples/sample_users.csv",
+      "line": 7,
+      "location": "resident_id",
+      "rule": "kr_rrn",
+      "severity": "high",
+      "preview": "******-*******"
+    },
+    {
+      "file": "examples/sample_users.csv",
+      "line": 7,
+      "location": "last_ip",
+      "rule": "ipv4",
+      "severity": "low",
+      "preview": "203.0.***.***"
+    },
+    {
+      "file": "examples/sample_users.csv",
+      "line": 7,
+      "location": "notes",
+      "rule": "api_key",
+      "severity": "high",
+      "preview": "sk-***abcd"
+    },
+    {
+      "file": "examples/sample_users.csv",
+      "line": 7,
+      "location": "notes",
+      "rule": "api_key",
+      "severity": "high",
+      "preview": "AKI***MPLE"
+    },
+    {
+      "file": "examples/sample_users.csv",
+      "line": 9,
+      "location": "email",
+      "rule": "email",
+      "severity": "medium",
+      "preview": "d***@e***.com"
+    },
+    {
+      "file": "examples/sample_users.csv",
+      "line": 9,
+      "location": "phone",
+      "rule": "phone",
+      "severity": "medium",
+      "preview": "***-****-6666"
+    },
+    {
+      "file": "examples/sample_users.csv",
+      "line": 9,
+      "location": "resident_id",
+      "rule": "kr_rrn",
+      "severity": "high",
+      "preview": "******-*******"
+    },
+    {
+      "file": "examples/sample_users.csv",
+      "line": 9,
+      "location": "card",
+      "rule": "card",
+      "severity": "high",
+      "preview": "************4444"
+    },
+    {
+      "file": "examples/sample_users.csv",
+      "line": 9,
+      "location": "last_ip",
+      "rule": "ipv4",
+      "severity": "low",
+      "preview": "192.0.***.***"
+    },
+    {
+      "file": "examples/sample_events.jsonl",
+      "line": 1,
+      "location": "user.email",
+      "rule": "email",
+      "severity": "medium",
+      "preview": "m***@e***.com"
+    },
+    {
+      "file": "examples/sample_events.jsonl",
+      "line": 1,
+      "location": "user.phone",
+      "rule": "phone",
+      "severity": "medium",
+      "preview": "***-****-5678"
+    },
+    {
+      "file": "examples/sample_events.jsonl",
+      "line": 1,
+      "location": "ip",
+      "rule": "ipv4",
+      "severity": "low",
+      "preview": "203.0.***.***"
+    },
+    {
+      "file": "examples/sample_events.jsonl",
+      "line": 2,
+      "location": "user.email",
+      "rule": "email",
+      "severity": "medium",
+      "preview": "j***@e***.org"
+    },
+    {
+      "file": "examples/sample_events.jsonl",
+      "line": 2,
+      "location": "meta.api_key",
+      "rule": "api_key",
+      "severity": "high",
+      "preview": "sk-***abcd"
+    },
+    {
+      "file": "examples/sample_events.jsonl",
+      "line": 2,
+      "location": "note",
+      "rule": "phone",
+      "severity": "medium",
+      "preview": "**-***-0199"
+    },
+    {
+      "file": "examples/sample_events.jsonl",
+      "line": 2,
+      "location": "ip",
+      "rule": "ipv4",
+      "severity": "low",
+      "preview": "198.51.***.***"
+    },
+    {
+      "file": "examples/sample_events.jsonl",
+      "line": 3,
+      "location": "user.email",
+      "rule": "email",
+      "severity": "medium",
+      "preview": "h***@m***.e***.c***.kr"
+    },
+    {
+      "file": "examples/sample_events.jsonl",
+      "line": 3,
+      "location": "user.profile.resident_id",
+      "rule": "kr_rrn",
+      "severity": "high",
+      "preview": "******-*******"
+    },
+    {
+      "file": "examples/sample_events.jsonl",
+      "line": 3,
+      "location": "user.profile.card",
+      "rule": "card",
+      "severity": "high",
+      "preview": "****-****-****-0366"
+    },
+    {
+      "file": "examples/sample_events.jsonl",
+      "line": 3,
+      "location": "user.profile.phones[0]",
+      "rule": "phone",
+      "severity": "medium",
+      "preview": "***-****-5432"
+    },
+    {
+      "file": "examples/sample_events.jsonl",
+      "line": 3,
+      "location": "user.profile.phones[1]",
+      "rule": "phone",
+      "severity": "medium",
+      "preview": "***-***-4567"
+    },
+    {
+      "file": "examples/sample_events.jsonl",
+      "line": 3,
+      "location": "ip",
+      "rule": "ipv4",
+      "severity": "low",
+      "preview": "10.20.***.***"
+    },
+    {
+      "file": "examples/sample_events.jsonl",
+      "line": 4,
+      "location": "actor.ip",
+      "rule": "ipv4",
+      "severity": "low",
+      "preview": "192.0.***.***"
+    },
+    {
+      "file": "examples/sample_events.jsonl",
+      "line": 4,
+      "location": "details[0].text",
+      "rule": "api_key",
+      "severity": "high",
+      "preview": "AKI***MPLE"
+    },
+    {
+      "file": "examples/sample_events.jsonl",
+      "line": 4,
+      "location": "details[0].text",
+      "rule": "api_key",
+      "severity": "high",
+      "preview": "ghp***wxyz"
+    },
+    {
+      "file": "examples/sample_events.jsonl",
+      "line": 4,
+      "location": "details[0].text",
+      "rule": "api_key",
+      "severity": "high",
+      "preview": "xox***UvWx"
+    },
+    {
+      "file": "examples/sample_events.jsonl",
+      "line": 5,
+      "location": "user.email",
+      "rule": "email",
+      "severity": "medium",
+      "preview": "c***@e***.com"
+    },
+    {
+      "file": "examples/sample_events.jsonl",
+      "line": 5,
+      "location": "meta.google_api_key",
+      "rule": "api_key",
+      "severity": "high",
+      "preview": "AIz***stuv"
+    },
+    {
+      "file": "examples/sample_events.jsonl",
+      "line": 5,
+      "location": "meta.billing_key",
+      "rule": "api_key",
+      "severity": "high",
+      "preview": "sk_***7890"
+    }
+  ]
+}

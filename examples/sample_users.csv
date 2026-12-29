@@ -1,0 +1,9 @@
+user_id,name,email,phone,resident_id,card,last_ip,notes
+1,Kim Minsu,minsu.kim@example.com,010-1234-5678,900101-1234567,4532-0151-1283-0366,203.0.113.42,prefers email contact
+2,Lee Jiyoon,jiyoon+alerts@example.org,+82 10-9876-5432,850512-2345678,4111 1111 1111 1111,198.51.100.7,renewal due 2027
+3,Park Hyun,h.park@mail.example.co.kr,02-555-0199,760228-1456789,3782-822463-10005,10.20.30.40,Seoul office
+4,Choi Daeun,n/a,1234-5678,991332-1234567,4111-1111-1111-1112,256.1.1.1,"legacy row: Luhn-invalid card, invalid RRN month and a non-IP on purpose"
+5,Jung Hana,jung@example.net,031-123-4567,,,192.0.2.15,Call 070-1234-5678 or write jung@example.net about the refund
+6,Kang Seojun,kang@example.com,010 2222 3333,920314-2456789,,203.0.113.99,rotate api_key=sk-proj-AbCdEf1234567890XyZabcd and AKIAIOSFODNN7EXAMPLE
+7,Yoon Min,,,,,,"order ORD-20261230-0001 paid 1,250,000 KRW on 2026-12-30"
+8,"Choi, Daeun",daeun.choi@example.com,010-5555-6666,880707-2567890,5555555555554444,192.0.2.15,"note: ""legacy"" import, recheck"

@@ -1,0 +1,6 @@
+{"event": "login", "user": {"id": 1, "email": "email_0f130c1c467ff321", "phone": "phone_b130e80ec41a0225"}, "ip": "ipv4_0f80563154d8c1cc", "at": "2026-12-30T08:15:00Z"}
+{"event": "api_call", "user": {"id": 2, "email": "email_ff646f13cc5a8f03"}, "meta": {"api_key": "api_key_2b7932a474948c00", "source": "batch-import"}, "note": "contact phone_886aa6f01b718699 for support", "ip": "ipv4_e6656d29dad9c7df", "at": "2026-12-30T08:20:00Z"}
+{"event": "update", "user": {"id": 3, "email": "email_98dbcd436cf25c73", "profile": {"resident_id": "kr_rrn_53ad410da35b5335", "card": "card_7ac21fb9d5d1050c", "phones": ["phone_acc4d7a4a66abfdd", "phone_51b9cf109f428416"]}}, "ip": "ipv4_aa8d681ab6223f05", "at": "2026-12-30T08:30:00Z"}
+{"event": "audit", "actor": {"id": 4, "email": null, "ip": "ipv4_26b39e77aecb334a"}, "details": [{"field": "notes", "text": "rotate api_key_f9e2cde15a651176, api_key_14c4f2432d915ccf and api_key_14eefbfa1245e2b0"}, {"field": "score", "value": 42}], "at": "2026-12-30T08:40:00Z"}
+{"event": "job", "user": {"id": 5, "email": "email_403b11a2077d4ddc"}, "meta": {"google_api_key": "api_key_0e3df50e51305e73", "billing_key": "api_key_d50b11e73e218694"}, "tags": ["prod", "clean"], "at": "2026-12-30T08:50:00Z"}
+{"event": "healthcheck", "status": "ok", "latency_ms": 12, "id": "ORD-20261230-0001", "note": "no sensitive values", "at": "2026-12-30T09:00:00Z"}
