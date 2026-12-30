@@ -1,0 +1,7 @@
+version: 2
+
+secret:
+  ignored_paths:
+    - "examples/sample_users.csv"
+    - "examples/sample_events.jsonl"
+    - "tests/files.rs"
