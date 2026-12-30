@@ -2,15 +2,17 @@
 
 [![CI](https://github.com/partrita/csv-pii-scrub/actions/workflows/ci.yml/badge.svg)](https://github.com/partrita/csv-pii-scrub/actions/workflows/ci.yml)
 [![GitHub release](https://img.shields.io/github/v/release/partrita/csv-pii-scrub?color=blue)](https://github.com/partrita/csv-pii-scrub/releases)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB.svg?logo=python&logoColor=white)](pyproject.toml)
-[![dependencies: none](https://img.shields.io/badge/dependencies-none*-brightgreen.svg)](pyproject.toml)
+[![Rust 1.80+](https://img.shields.io/badge/rust-1.80%2B-orange.svg?logo=rust&logoColor=white)](Cargo.toml)
+[![pure Rust](https://img.shields.io/badge/pure%20Rust-single%20binary-brightgreen.svg)](Cargo.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
 
 **You are about to share a CSV of customers, and somewhere in the notes column is a 주민등록번호.**
 
-`csv-pii-scrub` scans CSV / TSV / JSONL files **offline** for emails, Korean phone numbers (mobile 010/011/016–019 and landline/area codes 02, 031–064, 070, plus `+82` forms), Korean resident registration numbers (RRN), payment card numbers (**Luhn checksum verified**), IPv4 addresses and API keys — then writes a scrubbed copy in `mask`, deterministic `hash` (HMAC-SHA256 with `--salt`) or `redact` mode. Reports contain **only masked previews**: raw matched values never enter a report.
+`csv-pii-scrub` **v0.2.0 — a pure Rust rewrite (single static binary)** — scans CSV / TSV / JSONL files **offline** for emails, Korean phone numbers (mobile 010/011/016–019 and landline/area codes 02, 031–064, 070, plus `+82` forms), Korean resident registration numbers (RRN), payment card numbers (**Luhn checksum verified**), IPv4 addresses and API keys — then writes a scrubbed copy in `mask`, deterministic `hash` (HMAC-SHA256 with `--salt`) or `redact` mode. Reports contain **only masked previews**: raw matched values never enter a report.
 
-<sub>`*` no runtime dependencies on Python 3.10+ — standard library only, fully offline, nothing is uploaded anywhere.</sub>
+<sub>v0.2.0 is a pure Rust rewrite of the v0.1.0 Python CLI (the Python baseline is preserved at git tag `v0.1.0`).
+The only dependency is the pure-Rust `regex` crate — no C compiler, no Python runtime, no libc (the release asset is a
+~2.0 MB statically linked x86_64 Linux musl binary). Files are processed row by row; nothing is uploaded anywhere.</sub>
 
 ## What it detects
 
@@ -27,17 +29,25 @@ Row 4 of `examples/sample_users.csv` is a deliberate near-miss row — a Luhn-in
 
 ## Install
 
-No install needed — run straight from git with [`uvx`](https://docs.astral.sh/uv/):
+**Prebuilt static binary (Linux x86_64, musl — no libc, no Python):** download the
+`csv-pii-scrub-x86_64-unknown-linux-musl` asset from the
+[v0.2.0 release](https://github.com/partrita/csv-pii-scrub/releases/tag/v0.2.0), `chmod +x` it and run it:
 
 ```bash
-uvx --from git+https://github.com/partrita/csv-pii-scrub csv-pii-scrub scan data/users.csv
+curl -LO https://github.com/partrita/csv-pii-scrub/releases/download/v0.2.0/csv-pii-scrub-x86_64-unknown-linux-musl
+chmod +x csv-pii-scrub-x86_64-unknown-linux-musl
+mv csv-pii-scrub-x86_64-unknown-linux-musl ~/.local/bin/csv-pii-scrub
+csv-pii-scrub scan data/users.csv
 ```
 
-Or install it:
+**From source** (Rust 1.80+):
 
 ```bash
-pip install git+https://github.com/partrita/csv-pii-scrub
-# PyPI release is planned — until then install from git (or clone + pip install -e .)
+git clone https://github.com/partrita/csv-pii-scrub && cd csv-pii-scrub
+cargo build --release            # target/release/csv-pii-scrub
+# or a fully static musl build:
+rustup target add x86_64-unknown-linux-musl
+cargo build --release --target x86_64-unknown-linux-musl
 ```
 
 ## Quick start
@@ -96,17 +106,23 @@ Input formats: `.csv` (comma), `.tsv` (tab), `.jsonl` / `.ndjson` (one JSON valu
 ### In CI (GitHub Actions)
 
 ```yaml
+- name: Install csv-pii-scrub (static musl binary)
+  run: |
+    curl -LO https://github.com/partrita/csv-pii-scrub/releases/download/v0.2.0/csv-pii-scrub-x86_64-unknown-linux-musl
+    chmod +x csv-pii-scrub-x86_64-unknown-linux-musl
+    mkdir -p ~/.local/bin && mv csv-pii-scrub-x86_64-unknown-linux-musl ~/.local/bin/csv-pii-scrub
+
 - name: Gate on PII in incoming data
   run: |
-    uvx --from git+https://github.com/partrita/csv-pii-scrub csv-pii-scrub scan data/users.csv \
+    csv-pii-scrub scan data/users.csv \
       --format markdown --output pii-scan.md --fail-on-findings
 
 - name: Publish the scrubbed dataset
   if: always()
   run: |
-    uvx --from git+https://github.com/partrita/csv-pii-scrub csv-pii-scrub scrub data/users.csv \
+    csv-pii-scrub scrub data/users.csv \
       -o public/users.csv --mode hash --salt "${{ secrets.PII_SALT }}" --report pii-report.md
-    uvx --from git+https://github.com/partrita/csv-pii-scrub csv-pii-scrub scan public/users.csv --fail-on-findings
+    csv-pii-scrub scan public/users.csv --fail-on-findings
     cat pii-scan.md pii-report.md >> "$GITHUB_STEP_SUMMARY"
 ```
 
@@ -138,7 +154,7 @@ bash examples/run_demo.sh
 `csv-pii-scrub scan examples/sample_users.csv examples/sample_events.jsonl` (`examples/scan.txt`):
 
 ```text
-csv-pii-scrub 0.1.0 — PII scan report
+csv-pii-scrub 0.2.0 — PII scan report
 
 Files scanned : 2
 Records       : 14
@@ -217,7 +233,7 @@ Findings (previews are masked — raw values are never printed)
 `csv-pii-scrub scrub examples/sample_users.csv -o examples/scrubbed_users.csv --mode mask --report examples/scrub_report_users.txt` (`examples/scrub_report_users.txt`):
 
 ```text
-csv-pii-scrub 0.1.0 — scrub report
+csv-pii-scrub 0.2.0 — scrub report
 
 Input        : examples/sample_users.csv (csv, 8 records, 64 values)
 Output       : examples/scrubbed_users.csv
@@ -300,7 +316,7 @@ More committed outputs: `examples/scan.md` (GitHub Step Summary-ready Markdown),
 
 ```text
 $ csv-pii-scrub rules
-csv-pii-scrub 0.1.0 — built-in rules
+csv-pii-scrub 0.2.0 — built-in rules
 
 [email] severity: medium — Email address
   Detects : Email addresses (local@domain.tld), including "+tag" locals and subdomains.
@@ -336,9 +352,29 @@ Reports never include raw matched values — only masked previews like the ones 
 
 `csv-pii-scrub rules --format json` returns the same catalog as JSON (`name`, `title`, `severity`, `masked_example`, `validator`, `description`).
 
+## Benchmarks — Python v0.1.0 vs Rust v0.2.0
+
+Warm median of 3 runs, byte-identical output verified on every run (stdout, generated files and exit
+codes; only the embedded version string is normalised). Synthetic deterministic datasets (seed 20261230):
+a 150,000-row CSV of 9.1 MB (30 % rows with PII, free-text notes with phones/emails/API keys) and a
+90,000-line nested events JSONL of 20.5 MB. Scripts and raw results live in `work/rust-migration/benchmarks/`
+of the workspace that built this release.
+
+| Workload | Python v0.1.0 | Rust v0.2.0 | Speed-up |
+|---|---:|---:|---:|
+| `scan` 150k-row CSV, text (8.3 MB output) | 3.145 s | 0.516 s | **6.1×** |
+| `scan` 150k-row CSV, JSON (23.6 MB output) | 3.394 s | 0.546 s | **6.2×** |
+| `scan` 150k-row CSV, Markdown (9.1 MB output) | 2.977 s | 0.489 s | **6.1×** |
+| `scan` 90k-line JSONL, JSON (10.0 MB output) | 2.507 s | 0.453 s | **5.5×** |
+| `scan` both files + `--fail-on-findings`, JSON (33.7 MB output) | 5.825 s | 1.031 s | **5.7×** |
+| `scrub` 150k-row CSV `--mode mask` | 3.425 s | 0.577 s | **5.9×** |
+| `scrub` 90k-line JSONL `--mode hash --salt` + JSON report | 2.854 s | 0.751 s | **3.8×** |
+| `scrub` 150k-row CSV `--mode redact` | 3.364 s | 0.565 s | **6.0×** |
+
 ## Design notes & limitations
 
-- **Reports cannot leak raw PII by construction**: detection produces an internal object whose raw value is excluded from `repr`; report renderers only ever receive `Finding` objects that carry a pre-masked `preview`.
+- **Reports cannot leak raw PII by construction**: detection produces an internal `Detected` object whose raw value is excluded from its `Debug` output; report renderers only ever receive `Finding` objects that carry a pre-masked `preview`.
+- **Rust rewrite notes (v0.2.0)**: built-in detection patterns are compiled with the pure-Rust `regex` crate; Python's lookbehind/lookahead boundaries are reproduced as explicit neighbour-character checks, so the same spans are accepted and rejected. Masking, HMAC-SHA256, CSV quoting and Python-style JSON serialisation (insertion order, float `repr`, arbitrary-size integers) are implemented in-crate and covered by the Python-vs-Rust parity harness (82/82 cases byte-identical).
 - **Precision over recall where it is cheap**: Luhn validation for cards, calendar-date + gender-digit validation for RRN, octet range checks for IPv4, word boundaries for phone numbers and emails, and a letter/mixed-content check for generic `password=…` values.
 - **Heuristic by nature**: API-key and generic secret detection is pattern-based, not a compliance scanner; custom or obfuscated formats may be missed. It focuses on Korean phone/RRN formats (plus international `+82` phones); other national ID formats are not covered. IPv6, JSON numbers, CSV/JSON key names and binary files are not scanned. `mask` is not a mathematical anonymisation — use `hash` with a secret salt (or `redact`) when the output leaves your trust boundary.
 - **CSV re-serialisation** uses minimal quoting (values that need quotes get them); the *set* of quoted cells is not copied verbatim from the input. JSONL blank lines are dropped.
@@ -347,11 +383,29 @@ Reports never include raw matched values — only masked previews like the ones 
 ## Development
 
 ```bash
-uv venv && uv pip install -e ".[dev]"
-pytest            # 247 tests
-ruff check .
-bash examples/run_demo.sh   # regenerate examples/ (then `git diff --exit-code -- examples/`)
-uv build          # wheel + sdist
+cargo fmt --check
+cargo clippy --all-targets -- -D warnings
+cargo test                       # 118 tests
+cargo build --release            # target/release/csv-pii-scrub
+bash examples/run_demo.sh        # regenerate examples/ (then `git diff --exit-code -- examples/`)
+```
+
+Layout:
+
+```text
+src/
+  main.rs       binary entry point (exit code from cli::run)
+  cli.rs        argparse-compatible CLI (scan / scrub / rules / version), exit codes 0/1/2
+  rules.rs      the 6 built-in rules, regexes, Luhn / RRN / generic-secret validators
+  detect.rs     overlap resolution (earliest start, longest, priority) + text scrubbing
+  mask.rs       rule-specific masks, redact marker, HMAC-SHA256 pseudonyms
+  sha256.rs     SHA-256 + HMAC-SHA256 (RFC 4231 vectors)
+  csv.rs        streaming CSV reader/writer (Python csv QUOTE_MINIMAL / CRLF / BOM semantics)
+  json.rs       Python-compatible JSON parser/serializer (no serde)
+  files.rs      CSV / TSV / JSONL scanning and scrubbing
+  report.rs     text / Markdown / JSON renderers and the rule catalog
+tests/          Rust integration tests: cli.rs, files.rs, report.rs, examples.rs
+examples/       sample files, run_demo.sh, committed outputs
 ```
 
 ## License

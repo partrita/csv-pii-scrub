@@ -13,11 +13,16 @@ PY="${PYTHON:-python3}"
 
 if [ -n "${CSV_PII_SCRUB_BIN:-}" ]; then
   BIN="$CSV_PII_SCRUB_BIN"
-elif command -v csv-pii-scrub >/dev/null 2>&1; then
-  BIN="csv-pii-scrub"
+elif [ -x "$ROOT/target/release/csv-pii-scrub" ]; then
+  BIN="$ROOT/target/release/csv-pii-scrub"
+elif [ -x "$ROOT/target/x86_64-unknown-linux-musl/release/csv-pii-scrub" ]; then
+  BIN="$ROOT/target/x86_64-unknown-linux-musl/release/csv-pii-scrub"
+elif command -v cargo >/dev/null 2>&1; then
+  cargo build --release --quiet --manifest-path "$ROOT/Cargo.toml"
+  BIN="$ROOT/target/release/csv-pii-scrub"
 else
-  BIN="$PY -m csv_pii_scrub"
-  export PYTHONPATH="$ROOT/src${PYTHONPATH:+:$PYTHONPATH}"
+  echo "::error::no csv-pii-scrub binary found — set CSV_PII_SCRUB_BIN or run 'cargo build --release'" >&2
+  exit 1
 fi
 
 run() { $BIN "$@"; }

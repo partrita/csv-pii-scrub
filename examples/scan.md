@@ -1,6 +1,6 @@
 # csv-pii-scrub scan report
 
-`csv-pii-scrub` 0.1.0 — **51 findings** across **2 files** (14 records, 102 values scanned)
+`csv-pii-scrub` 0.2.0 — **51 findings** across **2 files** (14 records, 102 values scanned)
 
 ## Per file
 

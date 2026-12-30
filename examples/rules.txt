@@ -1,4 +1,4 @@
-csv-pii-scrub 0.1.0 — built-in rules
+csv-pii-scrub 0.2.0 — built-in rules
 
 [email] severity: medium — Email address
   Detects : Email addresses (local@domain.tld), including "+tag" locals and subdomains.

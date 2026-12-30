@@ -1,0 +1,43 @@
+[package]
+name = "csv-pii-scrub"
+version = "0.2.0"
+edition = "2021"
+rust-version = "1.80"
+description = "Detect and scrub PII (emails, Korean phone numbers, RRN, card numbers with Luhn check, IPv4, API keys) in CSV / TSV / JSONL files — offline, streaming, pure Rust single static binary."
+readme = "README.md"
+license = "MIT"
+authors = ["Taeyoon Kim <partrita@users.noreply.github.com>"]
+repository = "https://github.com/partrita/csv-pii-scrub"
+keywords = [
+    "pii",
+    "csv",
+    "jsonl",
+    "anonymize",
+    "scrub",
+    "mask",
+    "privacy",
+    "korean-pii",
+    "luhn",
+    "cli",
+]
+categories = ["command-line-utilities", "security"]
+
+[lib]
+name = "csv_pii_scrub"
+path = "src/lib.rs"
+
+[[bin]]
+name = "csv-pii-scrub"
+path = "src/main.rs"
+
+[dependencies]
+# Pure-Rust regex engine (no C compiler / proc-macro crates) so the binary builds and
+# links statically with musl out of the box.
+regex = "=1.13.2"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

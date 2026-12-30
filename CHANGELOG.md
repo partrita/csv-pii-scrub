@@ -2,6 +2,59 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.2.0] - 2026-12-30
+
+### Changed
+
+- **Rewritten in pure Rust** — the CLI is now a single statically linked binary (x86_64 Linux musl,
+  2,014,616 B / 2.0 MB, stripped) with no Python runtime, no libc and no C compiler needed. The v0.1.0
+  Python implementation remains in git history at tag `v0.1.0`.
+- CLI parity preserved 1:1: every command and flag (`scan`, `scrub`, `rules`, `version`, `--format`,
+  `--fail-on-findings`, `--output`, `--mode`, `--salt`, `--report`, `--report-format`, `--version`,
+  `--help`), the text/Markdown/JSON report formats, masked previews, error/usage messages and exit codes
+  (`0`/`1`/`2`) are byte-identical to v0.1.0 output (only the embedded version string changed to `0.2.0`) —
+  verified by a 82-case Python-vs-Rust parity harness: 82/82 identical stdout, stderr, exit code and
+  generated files.
+- Detection engine: the same 6 built-in rules (`email`, `phone`, `kr_rrn`, `card`, `ipv4`, `api_key`) and
+  validators (Luhn, RRN calendar date + leap years + gender digit, generic secret variety check) on the
+  pure-Rust `regex` crate. Python's lookbehind/lookahead boundaries are re-implemented as explicit
+  neighbour-character checks, and the generic `api_key=…` rule captures only the assigned value.
+- Replacement engines written in-crate (no serde, no C build scripts): HMAC-SHA256 (`src/sha256.rs`,
+  RFC 4231 vectors tested), a streaming RFC-4180 CSV reader/writer matching Python `csv` quoting/CRLF/BOM
+  semantics, and a Python-compatible JSON parser/serializer (insertion-ordered objects, Python float repr,
+  arbitrary-size integers, `ensure_ascii=False`, default separators).
+- Crate layout: `Cargo.toml`, `src/lib.rs` + `lib`/`main`, `tests/` (Rust integration tests replace
+  the pytest suite), obsolete Python packaging (`pyproject.toml`, `src/csv_pii_scrub/`, pytest tests)
+  removed.
+- `examples/run_demo.sh` now runs the Rust binary (`CSV_PII_SCRUB_BIN` or `target/.../csv-pii-scrub`)
+  and all committed `examples/` outputs were regenerated for `0.2.0` (content otherwise unchanged).
+- `ci/ci.yml` rewritten for Rust CI: `cargo fmt --check`, `cargo clippy --all-targets -D warnings`,
+  `cargo test --locked`, release build, demo-reproducibility diff, CLI exit-code smoke tests, and a
+  static `x86_64-unknown-linux-musl` build job that uploads the binary as an artifact.
+
+### Added
+
+- **Benchmarks (Python v0.1.0 → Rust v0.2.0, warm median of 3 runs, byte-identical output):**
+  - `scan` 150,000-row users CSV (9.1 MB), text: **3.145 s → 0.516 s (6.1×)**
+  - `scan` 150,000-row users CSV, JSON: **3.394 s → 0.546 s (6.2×)**
+  - `scan` 150,000-row users CSV, Markdown: **2.977 s → 0.489 s (6.1×)**
+  - `scan` 90,000-line nested events JSONL (20.5 MB), JSON: **2.507 s → 0.453 s (5.5×)**
+  - `scan` both files + `--fail-on-findings`, JSON: **5.825 s → 1.031 s (5.7×)**
+  - `scrub` 150,000-row users CSV `--mode mask`: **3.425 s → 0.577 s (5.9×)**
+  - `scrub` 90,000-line events JSONL `--mode hash --salt` (+ JSON report): **2.854 s → 0.751 s (3.8×)**
+  - `scrub` 150,000-row users CSV `--mode redact`: **3.364 s → 0.565 s (6.0×)**
+- 118 Rust tests (52 unit: SHA-256/HMAC, JSON parser/serializer, CSV reader/writer, rules/validators,
+  mask/hash, detection; 32 file scan/scrub; 11 report renderers; 14 CLI; 9 bundled demo/examples)
+  covering every rule and validator, overlap resolution, masking and HMAC vectors, CSV/TSV/JSONL parsing
+  (quoting, CRLF, BOM, multiline fields, nested JSON paths, invalid UTF-8/JSON), all report renderers,
+  CLI exit codes and byte-for-byte reproduction of the committed demo outputs.
+- Prebuilt static binary asset attached to the GitHub Release: `csv-pii-scrub-x86_64-unknown-linux-musl`.
+
+### Removed
+
+- `pyproject.toml`, `src/csv_pii_scrub/` (Python package), `tests/*.py` (pytest suite) and the Python
+  wheel/sdist build artifacts — the Python v0.1.0 baseline lives at tag `v0.1.0`.
+
 ## [0.1.0] - 2026-12-30
 
 ### Added
@@ -70,4 +123,5 @@ All notable changes to this project are documented here. The format follows [Kee
 - CI workflow template in `ci/ci.yml` (Python 3.10-3.13, ruff, pytest, demo diff, CLI exit-code smoke
   test, build). Keep it out of `.github/workflows/` until a token with `workflows` scope can upload it.
 
+[0.2.0]: https://github.com/partrita/csv-pii-scrub/releases/tag/v0.2.0
 [0.1.0]: https://github.com/partrita/csv-pii-scrub/releases/tag/v0.1.0

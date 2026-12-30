@@ -1,4 +1,4 @@
-csv-pii-scrub 0.1.0 — PII scan report
+csv-pii-scrub 0.2.0 — PII scan report
 
 Files scanned : 2
 Records       : 14

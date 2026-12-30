@@ -1,6 +1,6 @@
 {
   "tool": "csv-pii-scrub",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "files": [
     {
       "path": "examples/sample_users.csv",

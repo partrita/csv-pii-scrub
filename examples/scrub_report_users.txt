@@ -1,4 +1,4 @@
-csv-pii-scrub 0.1.0 — scrub report
+csv-pii-scrub 0.2.0 — scrub report
 
 Input        : examples/sample_users.csv (csv, 8 records, 64 values)
 Output       : examples/scrubbed_users.csv

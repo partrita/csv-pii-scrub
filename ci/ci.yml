@@ -1,4 +1,4 @@
-# GitHub Actions CI workflow.
+# GitHub Actions CI workflow (Rust, v0.2.0).
 # Kept under ci/ because the Pickle GitHub App has no 'workflows' write permission.
 # Copy this file to .github/workflows/ci.yml (GitHub web UI or a token with workflow scope) to enable it.
 name: CI
@@ -15,55 +15,67 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        python-version: ["3.10", "3.11", "3.12", "3.13"]
     steps:
       - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v7
+      - uses: dtolnay/rust-toolchain@stable
         with:
-          python-version: ${{ matrix.python-version }}
-          cache: pip
+          components: rustfmt, clippy
 
-      - name: Install
-        run: python -m pip install -e ".[dev]"
+      - uses: Swatinem/rust-cache@v2
 
-      - name: Lint
-        run: ruff check .
+      - name: Format
+        run: cargo fmt --all -- --check
+
+      - name: Clippy
+        run: cargo clippy --all-targets --locked -- -D warnings
 
       - name: Test
-        run: pytest
+        run: cargo test --locked
+
+      - name: Build release binary
+        run: cargo build --release --locked
 
       - name: Dogfood (the bundled demo must reproduce the committed example outputs)
         run: |
-          PYTHON=python bash examples/run_demo.sh
+          CSV_PII_SCRUB_BIN=target/release/csv-pii-scrub bash examples/run_demo.sh
           git diff --exit-code -- examples/ || (echo "::error::examples/ outputs are stale — rerun examples/run_demo.sh"; exit 1)
 
       - name: Smoke-test the CLI exit codes
         run: |
-          csv-pii-scrub version
-          csv-pii-scrub rules >/dev/null
-          csv-pii-scrub scan examples/sample_users.csv --format json | python -c "import json,sys; d=json.load(sys.stdin); assert d['totals']['findings'] > 0"
-          csv-pii-scrub scan examples/sample_users.csv --fail-on-findings >/dev/null && exit 1 || [ $? -eq 1 ]
-          printf 'id,name\n1,Alice\n' > /tmp/clean.csv
-          csv-pii-scrub scan /tmp/clean.csv --fail-on-findings >/dev/null
-          csv-pii-scrub scan /tmp/missing.csv && exit 1 || [ $? -eq 2 ]
-          csv-pii-scrub scan examples/run_demo.sh && exit 1 || [ $? -eq 2 ]
-          csv-pii-scrub scrub examples/sample_users.csv -o /tmp/out.csv --mode mask >/dev/null
-          python -c "import re; t=open('/tmp/out.csv').read(); assert 'minsu.kim@example.com' not in t"
+          BIN=target/release/csv-pii-scrub
+          $BIN version
+          $BIN rules --format json | python3 -c "import json,sys; d=json.load(sys.stdin); assert len(d['rules']) == 6"
+          $BIN scan examples/sample_users.csv examples/sample_events.jsonl --format json | python3 -c "import json,sys; d=json.load(sys.stdin); assert d['totals']['findings'] == 51"
+          $BIN scan examples/sample_users.csv --fail-on-findings >/dev/null 2>&1 && exit 1 || [ $? -eq 1 ]
+          $BIN scan examples/scrubbed_users.csv examples/scrubbed_events.jsonl --fail-on-findings >/dev/null
+          $BIN scan examples/missing.csv >/dev/null 2>&1 && exit 1 || [ $? -eq 2 ]
+          $BIN scan examples/sample_users.csv --format yaml >/dev/null 2>&1 && exit 1 || [ $? -eq 2 ]
+          $BIN scrub examples/sample_users.csv -o /tmp/out.csv --mode redact >/dev/null
+          grep -q '\[REDACTED:email\]' /tmp/out.csv
 
-  build:
+  build-static:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+
+      - uses: dtolnay/rust-toolchain@stable
         with:
-          python-version: "3.12"
-      - run: python -m pip install build
-      - run: python -m build
+          targets: x86_64-unknown-linux-musl
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Build static musl binary
+        run: cargo build --release --locked --target x86_64-unknown-linux-musl
+
+      - name: Smoke-test the static binary
+        run: |
+          BIN=target/x86_64-unknown-linux-musl/release/csv-pii-scrub
+          $BIN version
+          $BIN scan examples/sample_users.csv --format json | python3 -c "import json,sys; d=json.load(sys.stdin); assert d['totals']['findings'] == 31"
+          file $BIN
+
       - uses: actions/upload-artifact@v7
         with:
-          name: dist
-          path: dist/
+          name: csv-pii-scrub-x86_64-unknown-linux-musl
+          path: target/x86_64-unknown-linux-musl/release/csv-pii-scrub
