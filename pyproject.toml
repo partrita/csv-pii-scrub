@@ -9,7 +9,7 @@ description = "Detect and scrub PII in CSV / TSV / JSONL files offline — email
 readme = "README.md"
 requires-python = ">=3.10"
 license = { file = "LICENSE" }
-authors = [{ name = "Kim Taeyun" }]
+authors = [{ name = "Taeyoon Kim" }]
 keywords = [
     "pii",
     "csv",
